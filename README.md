@@ -1,5 +1,8 @@
 
 # Frontmatter Grid
+
+**FULLY CODED BY CLAUDE**
+
 Edit the YAML front matter of multiple Markdown files in an Excel-like grid — one row per file, one column per property.
 Clean round-trip editing: the Markdown body is never modified.
 
