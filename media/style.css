@@ -1,0 +1,200 @@
+:root {
+  --border: var(--vscode-panel-border, #3c3c3c);
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  background: var(--vscode-editor-background);
+}
+
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--vscode-editor-background);
+  border-bottom: 1px solid var(--border);
+}
+
+#toolbar button {
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  border: none;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+#toolbar button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+#saveBtn.has-changes {
+  outline: 2px solid var(--vscode-focusBorder);
+}
+
+#searchInput {
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--border));
+  border-radius: 3px;
+  padding: 3px 8px;
+  min-width: 200px;
+}
+
+#status {
+  margin-left: 8px;
+  opacity: 0.8;
+  font-size: 0.9em;
+}
+
+#gridWrap {
+  overflow: auto;
+  max-height: calc(100vh - 46px);
+}
+
+table#grid {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+#grid th,
+#grid td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-wrap;
+  min-width: 90px;
+  max-width: 340px;
+}
+
+/* En-tête titres (ligne 1) */
+#grid thead tr:first-child th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--vscode-editorGroupHeader-tabsBackground,
+              var(--vscode-editor-background));
+  font-weight: 600;
+  user-select: none;
+}
+
+.th-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  cursor: pointer;
+}
+.th-inner:hover {
+  color: var(--vscode-textLink-activeForeground,
+          var(--vscode-textLink-foreground));
+}
+.sort-arrow {
+  opacity: 0.9;
+  font-size: 0.85em;
+}
+
+/* Ligne des filtres (ligne 2) */
+#grid thead tr.filter-row th {
+  position: sticky;
+  top: 28px; /* sous la ligne de titres */
+  z-index: 2;
+  background: var(--vscode-editor-background);
+  padding: 3px 4px;
+}
+.filter-cell input {
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--border));
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+/* Colonne File collée à gauche */
+#grid th.col-file {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+}
+#grid thead tr.filter-row th.col-file {
+  z-index: 3;
+}
+
+.cell-file {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-textLink-foreground);
+  cursor: pointer;
+  font-family: var(--vscode-editor-font-family, monospace);
+  white-space: nowrap;
+}
+.cell-file:hover {
+  text-decoration: underline;
+}
+
+/* Cellule éditable = input plein-cadre (autocomplétion native) */
+.cell-edit {
+  padding: 0;
+}
+.cell-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--vscode-foreground);
+  font-family: inherit;
+  font-size: inherit;
+}
+.cell-input:focus {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: -2px;
+  background: var(--vscode-input-background);
+}
+.cell-input.dirty {
+  background: var(--vscode-diffEditor-insertedTextBackground,
+              rgba(155, 185, 85, 0.2));
+}
+
+#autosaveLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.9;
+}
+#autosaveLabel input {
+  cursor: pointer;
+}
+#saveBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#undoBtn:disabled,
+#redoBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#grid tbody tr:nth-child(even) td {
+  background: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.02));
+}
+#grid tbody tr:nth-child(even) .cell-file {
+  background: var(--vscode-editor-background);
+}

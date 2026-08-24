@@ -1,0 +1,91 @@
+{
+  "name": "frontmatter-grid",
+  "displayName": "Frontmatter Grid",
+  "description": "Éditez le front matter YAML de plusieurs fichiers Markdown dans une grille façon Excel (tri + filtres).",
+  "version": "0.3.0",
+  "publisher": "florent-giboin",
+  "license": "MIT",
+  "icon": "icon.png",
+  "author": {
+    "name": "Florent Giboin"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/florent-giboin/frontmatter-grid.git"
+  },
+  "bugs": {
+    "url": "https://github.com/florent-giboin/frontmatter-grid/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Data Science"
+  ],
+  "keywords": [
+    "markdown",
+    "frontmatter",
+    "yaml",
+    "table",
+    "bulk edit"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Frontmatter Grid",
+      "properties": {
+        "frontmatterGrid.arrayStyle": {
+          "type": "string",
+          "enum": [
+            "block",
+            "flow"
+          ],
+          "enumDescriptions": [
+            "Listes multi-lignes (- item) — diffs Git propres, style natif Obsidian.",
+            "Listes inline ([a, b, c]) — compact, proche d'une saisie manuelle."
+          ],
+          "default": "block",
+          "markdownDescription": "Style d'écriture des **listes YAML** dans le front matter lors de l'enregistrement.\n\n- `block` : `tags:` puis `- aaa` / `- bbb` (recommandé)\n- `flow` : `tags: [aaa, bbb]`"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "frontmatterGrid.open",
+        "title": "Ouvrir la grille pour ce dossier…",
+        "category": "Frontmatter Grid"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "frontmatterGrid.open",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@99"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "esbuild": "node esbuild.js",
+    "esbuild:watch": "node esbuild.js --watch",
+    "package:bundle": "node esbuild.js --production",
+    "vscode:prepublish": "npm run package:bundle",
+    "vsce:package": "vsce package",
+    "vsce:publish": "vsce publish"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^3.2.0"
+  }
+}
